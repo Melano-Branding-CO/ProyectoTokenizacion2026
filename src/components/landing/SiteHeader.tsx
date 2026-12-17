@@ -34,14 +34,11 @@ export function SiteHeader() {
           <Link href="#ecosistema" className="hidden hover:text-[var(--w)] md:inline">
             Ecosistema
           </Link>
-          <Link href="/precios" className="hidden hover:text-[var(--w)] md:inline">
-            Precios
-          </Link>
           <Link
-            href="/precios"
+            href="/miami"
             className="border border-[var(--gold-lo)] bg-[var(--gold)] px-4 py-2 font-semibold text-[#14110a] transition hover:bg-[var(--gold-hi)]"
           >
-            Contratar
+            Miami Pilot · 5 Spots
           </Link>
         </nav>
       </div>
