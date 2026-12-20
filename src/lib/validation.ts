@@ -16,10 +16,17 @@ export const whitelistSchema = z.object({
   walletAddress: ethAddress.optional(),
 });
 
+const txHash = z
+  .string()
+  .regex(/^0x[a-fA-F0-9]{64}$/, "Invalid tx hash")
+  .optional();
+
 export const mintSchema = z.object({
   assetId: z.string().min(1),
   toWallet: ethAddress,
   amount: z.number().positive().finite(),
+  /** Real on-chain hash. Omit to record a labeled demo mint. */
+  txHash,
 });
 
 export const transferSchema = z.object({
@@ -27,6 +34,12 @@ export const transferSchema = z.object({
   fromWallet: ethAddress,
   toWallet: ethAddress,
   amount: z.number().positive().finite(),
+  txHash,
+});
+
+export const kycDecisionSchema = z.object({
+  investorId: z.string().min(1),
+  status: z.enum(["approved", "rejected"]),
 });
 
 export const createAssetSchema = z.object({
@@ -40,4 +53,15 @@ export const createAssetSchema = z.object({
   totalSupply: z.number().positive().finite(),
   issuerId: z.string().min(1),
   chain: z.enum(["polygon", "base"]).default("polygon"),
+});
+
+export const handoffSchema = z.object({
+  source: z.enum(["alenya", "luxia", "brunomelano", "manual"]),
+  externalId: z.string().min(1).max(120).optional(),
+  name: z.string().min(2).max(120),
+  email: z.string().email(),
+  phone: z.string().min(6).max(40).optional(),
+  walletAddress: ethAddress,
+  assetId: z.string().min(1).optional(),
+  payload: z.record(z.string(), z.unknown()).optional(),
 });

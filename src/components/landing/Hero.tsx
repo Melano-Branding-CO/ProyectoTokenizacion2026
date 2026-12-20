@@ -43,21 +43,18 @@ export function Hero() {
         </p>
 
         <div className="animate-rise-late mt-8 flex flex-wrap items-center gap-3">
+          <Link href="/miami" className="btn-primary">
+            Miami Founding Pilot · 5 Spots
+          </Link>
           <a
-            href={CTA.calendly}
+            href={CTA.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary"
+            className="btn-ghost relative"
           >
-            Agendar diagnóstico
-          </a>
-          <Link href="#guia" className="btn-ghost relative">
-            Ver guía
+            Consultar implementación
             <span className="cta-line absolute bottom-2 left-4 right-4 h-px bg-[var(--gold)]/70" />
-          </Link>
-          <Link href="/dashboard/contratos" className="btn-ghost">
-            Firmar y desplegar
-          </Link>
+          </a>
         </div>
       </div>
     </section>

@@ -5,13 +5,13 @@ import { getSnapshot } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export default function InversoresPage() {
-  const { investors, whitelist } = getSnapshot();
+export default async function InversoresPage() {
+  const { investors, whitelist } = await getSnapshot();
 
   return (
     <DashboardShell
       title="Inversores"
-      subtitle="Onboarding, KYC simulado y whitelist por activo para transferencias controladas."
+      subtitle="Registro de inversores. KYC se aprueba en Admin; whitelist solo post-KYC."
     >
       <InversoresClient />
 

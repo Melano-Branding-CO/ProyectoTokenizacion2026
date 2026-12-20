@@ -2,7 +2,7 @@ const agents = [
   {
     name: "aLENYA",
     role: "Capta y califica",
-    href: "https://alenya.melanoinc.com",
+    href: "/alenya",
     body: "WhatsApp + IA: responde, scorea y agenda leads inmobiliarios.",
   },
   {
@@ -14,7 +14,7 @@ const agents = [
   {
     name: "NOTORIUS",
     role: "Tokeniza y emite",
-    href: "/dashboard/contratos",
+    href: "#plataforma",
     body: "Smart contracts, KYC on-chain, mint y transferencias controladas.",
     current: true,
   },
