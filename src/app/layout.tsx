@@ -1,17 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import {
-  OG_DESCRIPTION,
-  OG_IMAGE,
-  OG_TITLE,
-  SITE_DESCRIPTION,
-  SITE_KEYWORDS,
-  SITE_NAME,
-  SITE_ORG,
-  SITE_TITLE,
-  SITE_URL,
-} from "@/lib/seo";
 import "./globals.css";
 
 const display = Manrope({
